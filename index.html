@@ -3,209 +3,828 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adams Agency | Viajes que inspiran</title>
+
+    <title>Adams Agency | Viaja. Descubre. Vive.</title>
 
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f8f5ef;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f6f1;
             color: #173b4d;
+            line-height: 1.6;
         }
 
+        /* ---------- MENÚ ---------- */
+
         header {
-            background: white;
-            padding: 20px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
         }
 
         .logo {
-            font-size: 25px;
+            font-size: 23px;
             font-weight: bold;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
         nav a {
-            margin-left: 20px;
             text-decoration: none;
             color: #173b4d;
+            margin-left: 22px;
+            font-weight: 600;
         }
 
+        nav a:hover {
+            color: #b88935;
+        }
+
+        /* ---------- PORTADA ---------- */
+
         .hero {
-            min-height: 75vh;
+            min-height: 88vh;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(
-                rgba(0,0,0,.25),
-                rgba(0,0,0,.25)
-            ),
-            url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
-            center/cover;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(rgba(10,45,60,0.45), rgba(10,45,60,0.45)),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
+                center/cover no-repeat;
+
             color: white;
         }
 
+        .hero-content {
+            max-width: 800px;
+        }
+
         .hero h1 {
-            font-size: 55px;
+            font-size: clamp(45px, 9vw, 85px);
+            letter-spacing: 5px;
+            line-height: 1.05;
             margin-bottom: 20px;
         }
 
         .hero p {
-            font-size: 20px;
-            margin-bottom: 30px;
+            font-size: 22px;
+            margin-bottom: 35px;
         }
 
         .button {
             display: inline-block;
-            background: #d9a441;
+            background: #c99a45;
             color: white;
             padding: 15px 30px;
-            border-radius: 30px;
+            border-radius: 40px;
             text-decoration: none;
             font-weight: bold;
+            margin: 6px;
+            transition: 0.3s;
         }
+
+        .button:hover {
+            transform: translateY(-3px);
+            background: #b48635;
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        /* ---------- SECCIONES ---------- */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #65727a;
+            font-size: 18px;
+        }
+
+        /* ---------- SERVICIOS ---------- */
 
         .services {
-            padding: 60px 7%;
-            text-align: center;
-        }
-
-        .services h2 {
-            font-size: 35px;
-            margin-bottom: 40px;
-        }
-
-        .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
         }
 
-        .card {
+        .service {
             background: white;
             padding: 30px 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,.08);
-        }
-
-        .card h3 {
-            margin-bottom: 10px;
-        }
-
-        .contact {
             text-align: center;
-            padding: 60px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .service:hover {
+            transform: translateY(-7px);
+        }
+
+        .service-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .service h3 {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- DESTINOS ---------- */
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .destination {
+            min-height: 250px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+
+            background-size: cover;
+            background-position: center;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .destination-content {
+            width: 100%;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+
+        .destination h3 {
+            font-size: 25px;
+        }
+
+        /* ---------- VIAJES 2026 ---------- */
+
+        .travel-2026 {
             background: #173b4d;
             color: white;
         }
 
-        .contact h2 {
+        .travel-2026 .section-title p {
+            color: #d8e1e5;
+        }
+
+        .travel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .travel-card {
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .travel-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.14);
+        }
+
+        .travel-card h3 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        /* ---------- EXPERIENCIAS ---------- */
+
+        .experiences {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .experience {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+
+        .experience h3 {
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        /* ---------- COTIZACIÓN ---------- */
+
+        .quote {
+            background:
+                linear-gradient(rgba(20,60,75,0.88), rgba(20,60,75,0.88)),
+                url("https://images.unsplash.com/photo-1469474968028-56623f02e42e")
+                center/cover;
+
+            color: white;
+            text-align: center;
+        }
+
+        .quote h2 {
+            font-size: 42px;
             margin-bottom: 15px;
         }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #102c3a;
-            color: white;
+        .quote p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            font-size: 18px;
         }
+
+        /* ---------- POR QUÉ ADAMS ---------- */
+
+        .why {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .why-card span {
+            font-size: 40px;
+        }
+
+        /* ---------- WHATSAPP ---------- */
 
         .whatsapp {
             position: fixed;
             right: 20px;
             bottom: 20px;
+            z-index: 2000;
+
             background: #25D366;
             color: white;
-            padding: 15px 20px;
-            border-radius: 30px;
+
+            padding: 15px 22px;
+            border-radius: 50px;
+
             text-decoration: none;
             font-weight: bold;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            background: #102d3b;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* ---------- CELULAR ---------- */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .whatsapp {
+                right: 15px;
+                bottom: 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<!-- ================= MENÚ ================= -->
+
 <header>
-    <div class="logo">ADAMS AGENCY</div>
+
+    <div class="logo">
+        ADAMS AGENCY
+    </div>
 
     <nav>
         <a href="#servicios">Servicios</a>
-        <a href="#contacto">Cotización</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#viajes">Viajes</a>
+        <a href="#contacto">Cotizar</a>
     </nav>
+
 </header>
 
+
+<!-- ================= PORTADA ================= -->
+
 <section class="hero">
-    <div>
-        <h1>DESCUBRE EL MUNDO</h1>
-        <p>Tu próximo viaje comienza aquí.</p>
-        <a class="button" href="#contacto">Solicitar cotización</a>
+
+    <div class="hero-content">
+
+        <p>✈️ AGENCIA DE VIAJES</p>
+
+        <h1>
+            ADAMS<br>AGENCY
+        </h1>
+
+        <p>
+            Viaja. Descubre. Vive.
+        </p>
+
+        <a class="button" href="#contacto">
+            ✨ SOLICITAR COTIZACIÓN
+        </a>
+
+        <a class="button button-outline"
+           href="https://wa.me/527208719920?text=Hola%20Adams%20Agency,%20me%20gustaría%20solicitar%20una%20cotización.">
+            💬 WHATSAPP
+        </a>
+
     </div>
+
 </section>
 
-<section class="services" id="servicios">
-    <h2>Viaja con Adams Agency</h2>
 
-    <div class="cards">
+<!-- ================= SERVICIOS ================= -->
 
-        <div class="card">
-            <h3>✈️ Vuelos</h3>
-            <p>Encuentra opciones para tus próximos viajes.</p>
+<section id="servicios">
+
+    <div class="section-title">
+
+        <h2>Todo para tu próximo viaje</h2>
+
+        <p>
+            Planeamos experiencias pensadas para ti.
+        </p>
+
+    </div>
+
+
+    <div class="services">
+
+        <div class="service">
+            <div class="service-icon">✈️</div>
+            <h3>Vuelos</h3>
+            <p>Opciones para tus viajes nacionales e internacionales.</p>
         </div>
 
-        <div class="card">
-            <h3>🏨 Hoteles</h3>
-            <p>Alojamiento para viajes nacionales e internacionales.</p>
+        <div class="service">
+            <div class="service-icon">🏨</div>
+            <h3>Hoteles</h3>
+            <p>Encuentra el hospedaje ideal para tu viaje.</p>
         </div>
 
-        <div class="card">
-            <h3>🌴 Paquetes</h3>
-            <p>Experiencias completas diseñadas para ti.</p>
+        <div class="service">
+            <div class="service-icon">🌴</div>
+            <h3>Paquetes</h3>
+            <p>Experiencias completas para disfrutar sin complicaciones.</p>
         </div>
 
-        <div class="card">
-            <h3>🚢 Cruceros</h3>
-            <p>Descubre increíbles destinos navegando.</p>
+        <div class="service">
+            <div class="service-icon">🚢</div>
+            <h3>Cruceros</h3>
+            <p>Descubre destinos increíbles navegando.</p>
         </div>
 
-        <div class="card">
-            <h3>🏰 Disney</h3>
+        <div class="service">
+            <div class="service-icon">🏰</div>
+            <h3>Disney</h3>
             <p>Haz realidad unas vacaciones mágicas.</p>
         </div>
 
-        <div class="card">
-            <h3>🌎 Tours</h3>
-            <p>Explora nuevos lugares y vive experiencias únicas.</p>
+        <div class="service">
+            <div class="service-icon">🎟️</div>
+            <h3>Tours & Eventos</h3>
+            <p>Viajes especiales, eventos y experiencias.</p>
         </div>
 
     </div>
+
 </section>
 
-<section class="contact" id="contacto">
-    <h2>¿Listo para tu próximo viaje?</h2>
-    <p>Solicita una cotización personalizada con Adams Agency.</p>
-    <br>
-    <a class="button" href="mailto:contacto@adamsagency.com">
-        Solicitar cotización
+
+<!-- ================= DESTINOS ================= -->
+
+<section id="destinos">
+
+    <div class="section-title">
+
+        <h2>Destinos que inspiran</h2>
+
+        <p>
+            Elige tu próxima aventura.
+        </p>
+
+    </div>
+
+
+    <div class="destinations">
+
+
+        <div class="destination"
+             style="background-image:url('https://images.unsplash.com/photo-1512813195386-6cf811ad3542');">
+
+            <div class="destination-content">
+
+                <h3>🌴 Riviera Maya</h3>
+
+                <p>
+                    Playa, descanso y aventura.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination"
+             style="background-image:url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f');">
+
+            <div class="destination-content">
+
+                <h3>🌺 Huatulco</h3>
+
+                <p>
+                    Naturaleza y descanso.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination"
+             style="background-image:url('https://images.unsplash.com/photo-1522083165195-3424ed129620');">
+
+            <div class="destination-content">
+
+                <h3>🗽 Nueva York</h3>
+
+                <p>
+                    La ciudad que nunca duerme.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination"
+             style="background-image:url('https://images.unsplash.com/photo-1534447677768-be436bb09401');">
+
+            <div class="destination-content">
+
+                <h3>🌎 Internacional</h3>
+
+                <p>
+                    Descubre el mundo.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= VIAJES 2026 ================= -->
+
+<section class="travel-2026" id="viajes">
+
+    <div class="section-title">
+
+        <h2>✨ Viaja en 2026</h2>
+
+        <p>
+            Descubre nuestras opciones de viaje y solicita tu cotización.
+        </p>
+
+    </div>
+
+
+    <div class="travel-grid">
+
+
+        <div class="travel-card">
+
+            <h3>🇲🇽 México</h3>
+
+            <p>
+                Riviera Maya, Huatulco, Xcaret y otros destinos nacionales.
+            </p>
+
+        </div>
+
+
+        <div class="travel-card">
+
+            <h3>🇺🇸 Estados Unidos</h3>
+
+            <p>
+                Nueva York, Los Ángeles, Disney, Universal y más.
+            </p>
+
+        </div>
+
+
+        <div class="travel-card">
+
+            <h3>🌎 Internacional</h3>
+
+            <p>
+                Viajes internacionales, destinos especiales y experiencias únicas.
+            </p>
+
+        </div>
+
+
+        <div class="travel-card">
+
+            <h3>🎟️ Eventos</h3>
+
+            <p>
+                Viajes para eventos deportivos, culturales y experiencias internacionales.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXPERIENCIAS ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Experiencias</h2>
+
+        <p>
+            Vive momentos que recordarás para siempre.
+        </p>
+
+    </div>
+
+
+    <div class="experiences">
+
+
+        <div class="experience">
+
+            <h3>🏰 Disney</h3>
+
+            <p>
+                Planea unas vacaciones mágicas y crea recuerdos inolvidables.
+            </p>
+
+        </div>
+
+
+        <div class="experience">
+
+            <h3>🎢 Universal Epic Universe</h3>
+
+            <p>
+                Descubre una nueva experiencia de parques temáticos.
+            </p>
+
+        </div>
+
+
+        <div class="experience">
+
+            <h3>🌴 Xcaret</h3>
+
+            <p>
+                Naturaleza, cultura y aventura en México.
+            </p>
+
+        </div>
+
+
+        <div class="experience">
+
+            <h3>🚢 Cruceros</h3>
+
+            <p>
+                Explora diferentes destinos desde el mar.
+            </p>
+
+        </div>
+
+
+        <div class="experience">
+
+            <h3>🏟️ Eventos internacionales</h3>
+
+            <p>
+                Viaja para disfrutar tus eventos favoritos alrededor del mundo.
+            </p>
+
+        </div>
+
+
+        <div class="experience">
+
+            <h3>🌎 Tours</h3>
+
+            <p>
+                Descubre nuevas ciudades, culturas y experiencias.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= POR QUÉ ADAMS ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>¿Por qué Adams Agency?</h2>
+
+        <p>
+            Queremos que planear tu viaje sea una experiencia sencilla.
+        </p>
+
+    </div>
+
+
+    <div class="why">
+
+
+        <div class="why-card">
+
+            <span>✨</span>
+
+            <h3>Experiencias</h3>
+
+            <p>
+                Opciones para diferentes estilos de viaje.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>🌎</span>
+
+            <h3>Destinos</h3>
+
+            <p>
+                Viajes nacionales e internacionales.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>💬</span>
+
+            <h3>Atención</h3>
+
+            <p>
+                Contáctanos para recibir una cotización personalizada.
+            </p>
+
+        </div>
+
+
+        <div class="why-card">
+
+            <span>✈️</span>
+
+            <h3>Tu próximo viaje</h3>
+
+            <p>
+                Nosotros te ayudamos a planearlo.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= COTIZACIÓN ================= -->
+
+<section class="quote" id="contacto">
+
+    <h2>¿A dónde quieres viajar?</h2>
+
+    <p>
+        Cuéntanos qué destino tienes en mente y solicita una cotización personalizada con Adams Agency.
+    </p>
+
+
+    <a class="button"
+       href="https://wa.me/527208719920?text=Hola%20Adams%20Agency,%20quiero%20cotizar%20un%20viaje.%20Mi%20destino%20es:">
+        💬 COTIZAR POR WHATSAPP
     </a>
+
 </section>
 
-<a class="whatsapp" href="#">
+
+<!-- ================= WHATSAPP ================= -->
+
+<a class="whatsapp"
+   href="https://wa.me/527208719920?text=Hola%20Adams%20Agency,%20me%20gustaría%20solicitar%20una%20cotización.">
+
     💬 WhatsApp
+
 </a>
 
+
+<!-- ================= FOOTER ================= -->
+
 <footer>
-    © 2026 Adams Agency · Todos los derechos reservados
+
+    <p><strong>ADAMS AGENCY</strong></p>
+
+    <p>Viaja. Descubre. Vive.</p>
+
+    <p>© 2026 Adams Agency · Todos los derechos reservados</p>
+
 </footer>
+
 
 </body>
 </html>
